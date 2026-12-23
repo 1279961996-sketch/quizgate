@@ -106,6 +106,12 @@ public class QuizActivity extends Activity {
         if (v == answer) {
             SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
             sp.edit().putLong("pass_" + target, System.currentTimeMillis() + PASS_MS).apply();
+            Intent launch = getPackageManager().getLaunchIntentForPackage(target);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                startActivity(launch);
+            }
             finish();
         } else {
             wrong++;
