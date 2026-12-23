@@ -2,6 +2,7 @@ package com.example.quizgate;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Intent;
+import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 
 public class QuizGateService extends AccessibilityService {
@@ -25,6 +26,7 @@ public class QuizGateService extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence pkg = event.getPackageName();
+        Log.d("QuizGate", "event pkg=" + pkg);
         if (pkg == null) return;
         String p = pkg.toString();
         boolean target = false;
@@ -40,6 +42,7 @@ public class QuizGateService extends AccessibilityService {
         lastPackage = p;
         lastTrigger = now;
         if (QuizActivity.isPassed(this, p)) return;
+        Log.d("QuizGate", "start quiz for " + p);
         Intent i = new Intent(this, QuizActivity.class);
         i.putExtra("target", p);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
